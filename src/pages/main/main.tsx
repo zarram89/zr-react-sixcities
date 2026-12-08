@@ -1,7 +1,7 @@
 import { Card } from '../../components/card/card';
 
 type MainProps = {
-    offersCount: number;
+  offersCount: number;
 }
 
 const Main = ({ offersCount = 0 }: MainProps): JSX.Element => (
@@ -115,7 +115,7 @@ const Main = ({ offersCount = 0 }: MainProps): JSX.Element => (
               </ul>
             </form>
             <div className="cities__places-list places__list tabs__content">
-              {Array.from({ length: offersCount }, () => <Card />)}
+              {Array.from({ length: offersCount }, (_, index) => <Card key={index} />)}
             </div>
           </section>
           <div className="cities__right-section">
@@ -127,4 +127,4 @@ const Main = ({ offersCount = 0 }: MainProps): JSX.Element => (
   </div>
 );
 
-export { Main };
+export default Main;
